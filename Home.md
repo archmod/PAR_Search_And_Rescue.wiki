@@ -9,8 +9,8 @@ This Wiki report details the work achieved by Group 11 in the ROS Navigation & S
 It details the design choices we made, our code structure and package usage, our evaluation on its performance and a reflection on the adaptions needs to construct a stronger solution.
 
 1. [Introduction](#Introduction)
-2. [Description of ROS Package]()
-3. [ROS Nodes]()
+2. [Description of ROS Package](#Description-of-ROS-Package)
+3. [ROS Nodes](#ROS-Nodes)
 4. [Analysis and Evaluation of the Package](#Analysis-and-Evaluation-of-the-Software)
 
 ## Team Members
