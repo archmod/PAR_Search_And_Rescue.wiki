@@ -1,4 +1,4 @@
-# RMIT COSC1125/1127 PAR'23 ROS Navigation & Search Challenge
+# RMIT COSC2814 PAR'23 ROS Navigation & Search Challenge
 
 This Wiki report details the work achieved by Group 11 in the ROS Navigation & Search Challenge.
 
@@ -35,38 +35,45 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 
 ### Summary of Results
 
-**Navigation**
-* Traversed Each Wall that was Not Part of an Island
-* Corrected Itself after Over and Underestimating Turns
-* Maintained a Safe Distance from the Wall
-* Led to a Complete Version of the Map
-
-**Image Detection**
-* Detected 3 out of the 4 Hazards that it came in contact with
-* Failed to Detect a Hazard that was Along a Wall the ROSbot Traversed
-* Able to Detect Hazards Where it Had Vision of the Front of the Hazard (During Turning or Forward Movement)
-
-**Path Generation**
-* Generated a Complete Path that was Accurate to the ROSbot's positioning
-
-**Map Generation**
-* Generated a Complete Map that was Accurate to the Test Environment of the Demo
-
-**Hazard Marking**
-* Initially Identified the Hazards to be in the Correct Positioning
-* Due to Latency Between the `findobject2d` callback and the Lidar Reading, Incorrect Positioning of Hazards were made Post Initial Identification
+> Run 1 --
+>
+>
+> Run 2 --
+>
+> **Navigation**
+> * Traversed Each Wall that was Not Part of an Island
+> * Corrected Itself after Over and Underestimating Turns
+> * Maintained a Safe Distance from the Wall
+> * Led to a Complete Version of the Map
+>
+> **Image Detection**
+> * Detected 3 out of the 4 Hazards that it came in contact with
+> * Failed to Detect a Hazard that was Along a Wall the ROSbot Traversed
+> * Able to Detect Hazards Where it Had Vision of the Front of the Hazard (During Turning or Forward Movement)
+> 
+> **Path Generation**
+> * Generated a Complete Path that was Accurate to the ROSbot's positioning
+> 
+> **Map Generation**
+> * Generated a Complete Map that was Accurate to the Test Environment of the Demo
+> 
+> **Hazard Marking**
+> * Initially Identified the Hazards to be in the Correct Positioning
+> * Due to Latency Between the `findobject2d` callback and the Lidar Reading, Incorrect Positioning of Hazards were made Post Initial Identification
 
 ### Positives
 **Flexible Application - Wall Following**
 
 The most valuable strength of our ROS package was its ability to navigate in an unknown environment without question. Our constructed state machine led the robot to follow its right hand regardless of the map variance. Though it may not produce a complete map in all environments, our navigation system will always ensure partial map completion without robot failure. Here we can see the benefit of simplicity and the use cases where wall following is preferable over complex frontier exploration. Our solution does not depend on live calculations on potentially corrupt or noisy maps, and is very unlikely to lead ROSbot to a detrimental state.
 
-
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_on_start_marker.gif" width=50% height=50%>
 
 **Response to Imperfect Movement - Minimum Wall Distance Threshold**
 
 Though we did not have time to tune the parameters of the robot’s movement to perfection - for example, it can be seen over and under estimating the degree at which it should turn - the navigation node is well suited to responding to unexpected movement.
 It does this by ensuring its distance to a wall is its first consideration when publishing a `Twist()` command. That way, regardless of how unpredictable its movement is within the space, when it gets close to static obstacles, the minimum threshold will come into play and restrict movement - acting like a cost map.
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/correct_incorrect_turns.gif" width=50% height=50%>
 
 **Quick and Accurate Hazard Detection**
 
@@ -74,7 +81,11 @@ From launch, we can see how quickly our visual detection was able to accurately 
 We have assessed the risk of integrating colour extraction and performing greater computation on the hazard identification process. However, we found the time of computation needed to achieve greater confidence in identification will result in less hazards being found in the long run as it can not identify hazards whilst moving - requiring the robot instead to pause for long periods of time.
 Following our tests, we believe that focusing on black and white image data is accurate enough for the contest environment.
 
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/detect_hazard_midturn.gif" width=50% height=50%>
+
 ### Negatives
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_maps_illustration.png" width=25% height=25%>
 
 It may go without saying but by utilising a wall following algorithm our navigation system can **not** perform well when placed in maps that have <ins>islands</ins> or <ins>large open spaces</ins>. 
 
