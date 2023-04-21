@@ -35,10 +35,34 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 
 ### Summary of Results
 
-> Run 1 --
+> Run 1
+> -----
 >
+> Our Run 1 did not perform as expected and is not as important for our overall evaluation as there was a lot of elements were not able to be tested. Our run 1 failed as we mistakenly published information to the wrong topic for our hazard identification and path generation. This led us to understand how minor details can cause significant influence over robotics performance in a test environment.
 >
-> Run 2 --
+> Though we could not test our path and hazard identification, run 1 allowed us to evaluate the ROSbot's movement, in particular it's ability to traverse around the end of a wall. 
+>
+> As shown in the generated map, our package did not allow traversal out of the first found area and required modification for the following demo. 
+>
+> By having a wall follower, and a wall follower that is structured by explicit methods (ex. first_wall(), follow_wall(), back_to_wall(), turn_left(), etc.), it was easy for us to make adjustments to the angular movement, from `-0.3` to `-0.5`.
+>
+> Adjustment shown below: 
+>
+> ``` python
+> def back_to_wall(self):
+>   self.make_move(0.1, **-0.5**)
+> ```
+>
+> ``` python
+> def make_move(self, linear, angular):
+>  msg = Twist()
+>  msg.linear.x = linear
+>  msg.angular.z = angular
+>  self.pub.publish(msg)```
+> ```
+>
+> Run 2 
+> -----
 >
 > **Navigation**
 > * Traversed Each Wall that was Not Part of an Island
