@@ -129,6 +129,13 @@ Our package successfully stored the starting point location, and returned within
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/6f6053a5ac1f266b77b5f128ea4ef0b2c98170de/wiki_media/return_to_home.gif" width=50% height=50%>
 
+**Localisation and Path Record**
+
+As shown on our generated map, our package is able to correctly record our ROSbot's position as it traverses the environment and publish it to the `/path` topic. 
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/be4fc55b184ba44455c2fe9994246011cc4203d5/wiki_media/run2_map_generation.png" width=15% height=15%>
+
+
 ### Negatives
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_maps_illustration.png" width=25% height=25%>
@@ -144,8 +151,6 @@ Knowing this and knowing Map 1 does not exhibit islands, our navigation system w
 However, when compared to Map 2, the inclusion of an <ins>island</ins> prevents our Navigation system from being able to traverse all walls - and therefore eliminates the potential to locate all hazards.  
 
 In order to rectify islands being left untraversed, our implementation could record visited walls and utilise a move based approach to jump between islands whilst performing wall following.
-
-<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/be4fc55b184ba44455c2fe9994246011cc4203d5/wiki_media/run2_map_generation.png" width=15% height=15%>
 
 **Large Open Space**
 
