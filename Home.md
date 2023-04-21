@@ -1,0 +1,100 @@
+# RMIT COSC1125/1127 PAR'23 ROS Navigation & Search Challenge
+
+This Wiki report details the work achieved by Group 11 in the ROS Navigation & Search Challenge.
+
+It details the design choices we made, our code structure and package usage, our evaluation on its performance and a reflection on the adaptions needs to construct a stronger solution.
+
+1. [Introduction](#Introduction)
+2. [Our ROS Package - Implementation]()
+
+    2.1 [Navigation](Implementation-Navigation)
+
+    2.2 [Visual Detection](Implementation-Visual_Detection)
+
+    2.3 [Localisation - Path Creation, Hazard Marking, Map Creation](Implementation-Localisation)
+
+    2.4 [Return to Base](Return-To-Base)
+
+    2.5 [Launch File](Launch-File)
+
+4. [Analysis and Evaluation of the Package](#Analysis-and-Evaluation-of-the-Software)
+
+## Team Members
+
+* Max Foord - s3888349@student.rmit.edu.au - s3888349
+* Joshua Barry - s3718861@student.rmit.edu.au - s3718861
+* Mitchell Joseph Gust - s3782095@student.rmit.edu.au - S3782095
+
+## Introduction
+
+The task for Assignment 1 was to perform a series of path finding, image recognition and navigation challenges. 
+
+Our group employed a vast array of robotic techniques to achieve our result of accurate return to home, recognition of 3 out of 5 hazard markers and successful navigation throughout the maze. 
+
+## Analysis and Evaluation of the Software
+
+### Summary of Results
+
+**Navigation**
+* Traversed Each Wall that was Not Part of an Island
+* Corrected Itself after Over and Underestimating Turns
+* Maintained a Safe Distance from the Wall
+* Led to a Complete Version of the Map
+
+**Image Detection**
+* Detected 3 out of the 4 Hazards that it came in contact with
+* Failed to Detect a Hazard that was Along a Wall the ROSbot Traversed
+* Able to Detect Hazards Where it Had Vision of the Front of the Hazard (During Turning or Forward Movement)
+
+**Path Generation**
+* Generated a Complete Path that was Accurate to the ROSbot's positioning
+
+**Map Generation**
+* Generated a Complete Map that was Accurate to the Test Environment of the Demo
+
+**Hazard Marking**
+* Initially Identified the Hazards to be in the Correct Positioning
+* Due to Latency Between the `findobject2d` callback and the Lidar Reading, Incorrect Positioning of Hazards were made Post Initial Identification
+
+### Positives
+**Flexible Application - Wall Following**
+
+The most valuable strength of our ROS package was its ability to navigate in an unknown environment without question. Our constructed state machine led the robot to follow its right hand regardless of the map variance. Though it may not produce a complete map in all environments, our navigation system will always ensure partial map completion without robot failure. Here we can see the benefit of simplicity and the use cases where wall following is preferable over complex frontier exploration. Our solution does not depend on live calculations on potentially corrupt or noisy maps, and is very unlikely to lead ROSbot to a detrimental state.
+
+
+
+**Response to Imperfect Movement - Minimum Wall Distance Threshold**
+
+Though we did not have time to tune the parameters of the robot’s movement to perfection - for example, it can be seen over and under estimating the degree at which it should turn - the navigation node is well suited to responding to unexpected movement.
+It does this by ensuring its distance to a wall is its first consideration when publishing a `Twist()` command. That way, regardless of how unpredictable its movement is within the space, when it gets close to static obstacles, the minimum threshold will come into play and restrict movement - acting like a cost map.
+
+**Quick and Accurate Hazard Detection**
+
+From launch, we can see how quickly our visual detection was able to accurately predict the first marker in the slight time it had whilst completing the turn.
+We have assessed the risk of integrating colour extraction and performing greater computation on the hazard identification process. However, we found the time of computation needed to achieve greater confidence in identification will result in less hazards being found in the long run as it can not identify hazards whilst moving - requiring the robot instead to pause for long periods of time.
+Following our tests, we believe that focusing on black and white image data is accurate enough for the contest environment.
+
+### Negatives
+
+It may go without saying but by utilising a wall following algorithm our navigation system can **not** perform well when placed in maps that have <ins>islands</ins> or <ins>large open spaces</ins>. 
+
+**Islands**
+
+We open the conversation by looking at Map 1. 
+As we know our goal is to detect hazards, and these hazards can only be found on walls. 
+Knowing this and knowing Map 1 does not exhibit islands, our navigation system will allow us to attempt identification of every hazard.
+
+However, when compared to Map 2, the inclusion of an <ins>island</ins> prevents our Navigation system from being able to traverse all walls - and therefore eliminates the potential to locate all hazards.  
+
+In order to rectify islands being left untraversed, our implementation could record visited walls and utilise a move based approach to jump between islands whilst performing wall following.
+
+**Large Open Space**
+
+We can see by our robot’s generated visual representation of Map 2 that there was no loss in detail of the explored environment.
+This was due to the map having minimal space between walls, however this may not always also be the case.
+
+Map 3 describes a case whereby the space between walls is extensive  <ins>(large open space)</ins> and the laser scanner can not interpret the environment accurately whilst following the wall.
+
+This unmapped area could contain goals and without adaptation to our approach, could result in an unsuccessful exploration. 
+To counter this issue, we would need to implement frontier exploration along with a move based approach to alert the robot of unexplored areas and prompt its discovery.
+
