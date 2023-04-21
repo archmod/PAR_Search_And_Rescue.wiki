@@ -38,7 +38,7 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 > Run 1
 > -----
 >
-> Our Run 1 did not perform as expected and is not as important for our overall evaluation as there was a lot of elements were not able to be tested. Our run 1 failed as we mistakenly published information to the wrong topic for our hazard identification and path generation. This led us to understand how minor details can cause significant influence over robotics performance in a test environment.
+> Our Run 1 did not perform as expected and is not as important for our overall evaluation as there was a lot of elements of our package that were not able to be tested. However, the run definitely triggered modification to our package. Our run 1 failed as we mistakenly published information to the wrong topic for our hazard identification and path generation. This led us to understand how minor details can cause significant influence over robotics performance in a test environment.
 >
 > Though we could not test our path and hazard identification, run 1 allowed us to evaluate the ROSbot's movement, in particular it's ability to traverse around the end of a wall. 
 >
@@ -60,6 +60,12 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 >  msg.angular.z = angular
 >  self.pub.publish(msg)```
 > ```
+>
+> This change caused harsher turns in Run 2, that led to complete map exploration.
+>
+> Also, the adjustments to ensure we were publishing to the correct test topic is shown below:
+>
+> <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/be4fc55b184ba44455c2fe9994246011cc4203d5/wiki_media/fix_topic_publishing.png" width= 60% height= 60%>
 >
 > Run 2 
 > -----
