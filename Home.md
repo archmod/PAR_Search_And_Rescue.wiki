@@ -48,6 +48,8 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 >
 > As shown in the generated map, our package did not allow traversal out of the first found area and required modification for the following demo. 
 >
+> <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/b084e45031a6d162f51215b0a2248465f65f0ace/wiki_media/run1_generated_map.png" width=15% height=15%>
+>
 > By having a wall follower, and a wall follower that is structured by explicit methods (ex. first_wall(), follow_wall(), back_to_wall(), turn_left(), etc.), it was easy for us to make adjustments to the angular movement, from `-0.3` to `-0.5`.
 >
 > Adjustment shown below: 
@@ -116,6 +118,9 @@ We have assessed the risk of integrating colour extraction and performing greate
 Following our tests, we believe that focusing on black and white image data is accurate enough for the contest environment.
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/detect_hazard_midturn.gif" width=50% height=50%>
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_on_start_marker.gif" width=50% height=50%>
+
 
 ### Negatives
 
