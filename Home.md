@@ -133,6 +133,8 @@ However, when compared to Map 2, the inclusion of an <ins>island</ins> prevents 
 
 In order to rectify islands being left untraversed, our implementation could record visited walls and utilise a move based approach to jump between islands whilst performing wall following.
 
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/be4fc55b184ba44455c2fe9994246011cc4203d5/wiki_media/run2_map_generation.png" width=15% height=15%>
+
 **Large Open Space**
 
 We can see by our robot’s generated visual representation of Map 2 that there was no loss in detail of the explored environment.
@@ -143,3 +145,14 @@ Map 3 describes a case whereby the space between walls is extensive  <ins>(large
 This unmapped area could contain goals and without adaptation to our approach, could result in an unsuccessful exploration. 
 To counter this issue, we would need to implement frontier exploration along with a move based approach to alert the robot of unexplored areas and prompt its discovery.
 
+**Oblique Angles - Image Detection**
+
+There is an instance in the search and navigation contest where our package fails to identify a hazard which is along a traversed wall.
+
+Assessing the footage and acknowledging that the camera has a 60 horizontal degree FOV, there is a potential to perform better without modifying the navigation node.
+
+In our training set for hazard detection, we have taught the model to identify signage when viewing from front on. To improve our solution however we could add additional training data that models the hazard signs from various perspectives. This way the robot would be more likely to detect the sign as it will be trained to register the arrangement of data points expected when viewing the hazard from an angle.
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/missing_hazard_along_wall.gif" width=50% height=50%>
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/hazard_sign_on_angle.png" width=30% height=30%>
