@@ -131,7 +131,7 @@ Our package successfully stored the starting point location, and returned within
 
 **Localisation and Path Record**
 
-As shown on our generated map, our package is able to correctly record our ROSbot's position as it traverses the environment and publish it to the `/path` topic. 
+As shown on our generated map, our package is able to correctly record our ROSbot's position. By reading the transformation from map to base_link, we can convert the information to a PoseStamped() message as the robot traverses the environment, and append and publish our latest path to the /path topic.
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/be4fc55b184ba44455c2fe9994246011cc4203d5/wiki_media/run2_map_generation.png" width=15% height=15%>
 
