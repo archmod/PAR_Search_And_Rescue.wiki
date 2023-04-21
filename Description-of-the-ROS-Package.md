@@ -1,3 +1,4 @@
+## Overview
 In this section we will go over in depth the architecture of our package and submission breaking down the packages used and why their inclusion was necessary for the project. 
 
 Our ROS Package employs a minimal range of external/additional packages. This is due to the given time constraints and the fact that in the real world simpler tends to be better. A simple solution was the one strived for and a simple solution is what we got. 
