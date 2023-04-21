@@ -102,7 +102,7 @@ Our group employed a vast array of robotic techniques to achieve our result of a
 
 The most valuable strength of our ROS package was its ability to navigate in an unknown environment without question. Our constructed state machine led the robot to follow its right hand regardless of the map variance. Though it may not produce a complete map in all environments, our navigation system will always ensure partial map completion without robot failure. Here we can see the benefit of simplicity and the use cases where wall following is preferable over complex frontier exploration. Our solution does not depend on live calculations on potentially corrupt or noisy maps, and is very unlikely to lead ROSbot to a detrimental state.
 
-<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_on_start_marker.gif" width=50% height=50%>
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/follow_wall.gif" width=50% height=50%>
 
 **Response to Imperfect Movement - Minimum Wall Distance Threshold**
 
@@ -123,6 +123,11 @@ Also shown is the quick and successful detection of the start marker.
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/6f6053a5ac1f266b77b5f128ea4ef0b2c98170de/wiki_media/run_on_start_marker_shortned.gif" width=50% height=50%>
 
+**Return to Home**
+
+Our package successfully stored the starting point location, and returned within millimetres - even factoring in orientation. Our implementation was successful, as the return to home command was registered as a callback of a raspy timer. This way regardless to the successful detection of hazards, the ROSbot would utilise the remaining 20% of time allocated to the demo to returning home. 
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/6f6053a5ac1f266b77b5f128ea4ef0b2c98170de/wiki_media/return_to_home.gif" width=50% height=50%>
 
 ### Negatives
 
