@@ -119,7 +119,7 @@ Following our tests, we believe that focusing on black and white image data is a
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/detect_hazard_midturn.gif" width=50% height=50%>
 
-<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/run_on_start_marker.gif" width=50% height=50%>
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/shortned_run_on_start_marker.gif" width=50% height=50%>
 
 
 ### Negatives
