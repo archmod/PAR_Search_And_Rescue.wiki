@@ -173,3 +173,9 @@ In our training set for hazard detection, we have taught the model to identify s
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/missing_hazard_along_wall.gif" width=50% height=50%>
 
 <img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/e5e52bbbf1b730ba69a00d8610ea2921bca00ef0/wiki_media/hazard_sign_on_angle.png" width=30% height=30%>
+
+**Hazard Maker Locations**
+
+Though we are able to initially tag identified hazards with a plausible position. Due to Latency Between the findobject2d callback and the Lidar Reading, incorrect positioning of hazards were made post initial identification.
+
+<img src="https://github.com/archmod/PAR_Search_And_Rescue/blob/918dbce72130c38255ead3251616180a6555d9e2/wiki_media/hazard_position_movement.gif" width=15% height=15%>
